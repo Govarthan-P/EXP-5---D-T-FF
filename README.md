@@ -15,10 +15,47 @@ Q(next) = T ⊕ Q   (Q(next) = Q if T = 0, Q(next) = Q' if T = 1)
 <img width="625" height="50" alt="image" src="https://github.com/user-attachments/assets/65034a51-5642-46ac-940a-f7ee975cea9c" />
 
 ## Design / RTL Program
-
+```
+//gedit fun.v 
+module d_flipflop ( 
+input D, 
+input clk, 
+output reg Q 
+); 
+always @(posedge clk) 
+begin 
+Q <= D; 
+end 
+endmodule
+```
 ## Testbench Program
-
-
+```
+// gedit tb. module tb_d_flipflop; 
+  
+reg D, clk; 
+wire Q; 
+  
+d_flipflop uut ( 
+    .D(D), 
+    .clk(clk), 
+    .Q(Q) 
+); 
+  
+initial begin 
+    clk = 0; 
+    forever #5 clk = ~clk; 
+end 
+  
+initial begin 
+    D = 0; 
+    #10 D = 1; 
+    #10 D = 0; 
+    #10 D = 1; 
+    #20 $finish; 
+end 
+  
+endmodule
+```
 
 ## Truth Table
 
@@ -78,6 +115,9 @@ Q(next) = T ⊕ Q   (T Flip-Flop)
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis, matching the expected truth table.
 
 **## Output**
+
+
+<img width="705" height="487" alt="image" src="https://github.com/user-attachments/assets/eb4a2430-8cf5-46f2-9e7b-757704c5619f" />
 
 
 ## Viva-Voce Questions
